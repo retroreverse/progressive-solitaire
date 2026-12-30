@@ -1,0 +1,4 @@
+LIBRARY SFASOL
+EXPORTS
+     _init__sfasol @1
+     __DebuggerHookData @2
