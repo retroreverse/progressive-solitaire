@@ -2,12 +2,13 @@
 
 objdump (16-bit) does the decoding.  Imported ordinals are named from the SDK's .DEF files (Worldgroup 3)
 or its import libraries (Worldgroup 1/2, The Major BBS)."""
+import os
 import re, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ne import NE
 DEFS = Path.home().joinpath('agent/wgmod/wg312-recovery/older-cd/dos/unpacked/GALSRC/SRC__DLIBDOS.ZIP/DLIB')
-RESEARCH = Path.home().joinpath('agent/dedos/research')
+RESEARCH = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research'
 LIBS = {'wg12': RESEARCH / 'wg200-patches/toolchain/WG20DLIB',
         'mbbs': RESEARCH / 'point-patches-fromtag/work/td/build/drive/BBSV6/DLIB'}
 
